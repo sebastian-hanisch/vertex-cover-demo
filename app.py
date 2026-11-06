@@ -81,6 +81,17 @@ Das ist das dritte Stück der **Härte-und-Struktur-Reihe**: Das Problem ist sch
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/knotenueberdeckung-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Wie wenige Sendungen muss man auslagern, damit kein Konflikt mehr übrig bleibt? Zwei Sendungen stehen im Konflikt, wenn sie nicht zusammen verladen werden dürfen, und aus jedem Konflikt muss mindestens eine Sendung ausgelagert werden. Die Demo zeigt drei Wege. Erstens schnelle Faustregeln: Sie liefern eine brauchbare Lösung, aber nicht immer die kleinste, und eine davon hat eine Garantie, die andere nicht. Zweitens Regeln, die vorab entscheiden, was sich entscheiden lässt, sodass nur ein Rest zu klären bleibt. Drittens das Verzweigen: Es probiert systematisch, ob eine Lösung mit einer vorgegebenen Zahl von Auslagerungen existiert. Ein Vergleich zeigt, wann welcher Weg hilft.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/knotenueberdeckung-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Knotenüberdeckung", expanded=True):
     st.markdown(
         """
@@ -248,7 +259,7 @@ st.markdown("---")
 # --- Experiment 2 --------------------------------------------------------------------------------------------------------------------------
 
 st.subheader("🔬 Experiment 2: Die Greedy-Falle")
-st.caption("Links a Sendungen, die zusammen die kleinste Überdeckung bilden (τ = a); rechts Gruppen von Sendungen, die jeweils mit j linken im Konflikt stehen, für j = 2 bis a. Die rechten Sendungen haben mehr Konflikte als die linken, also lagert Greedy sie zuerst aus.")
+st.caption("Links a Sendungen, die zusammen die kleinste Überdeckung bilden (τ = a); rechts Gruppen von Sendungen, die jeweils mit j linken im Konflikt stehen, für j = 2 bis a. Nur rechte Sendungen mit großem j haben mehr Konflikte als die meisten linken; mit jeder ausgelagerten Sendung sinken die Konflikte der linken, und Greedy lagert am Ende alle rechten aus (zusammen die Summe von ⌊a/j⌋ über j = 2 bis a).")
 with st.spinner("Rechne die Falle..."):
     rows2 = _traps()
 st.plotly_chart(build_trap_figure(rows2), width="stretch", key="trap_chart")
@@ -351,6 +362,26 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/knotenueberdeckung-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist ein Konfliktgraph: die Sendungen als Knoten, ein Konflikt als Kante zwischen zwei Sendungen, die nicht zusammen verladen werden dürfen. Gesucht ist eine möglichst kleine Menge von Sendungen, die jeden Konflikt berührt (eine Überdeckung).
+
+| Symbol | Bedeutung |
+|---|---|
+| $G = (V, E)$ | Konfliktgraph mit den Sendungen $V$ und den Konflikten $E$ |
+| $n$ | Zahl der Sendungen |
+| $\tau(G)$ | kleinste Zahl auszulagernder Sendungen |
+| $\alpha(G)$ | größte Zahl von Sendungen ohne Konflikt untereinander |
+| $k$ | erlaubte Zahl von Auslagerungen in der Entscheidungsfrage |
+| $|M|$ | Größe eines maximalen Matchings (Konflikte ohne gemeinsame Sendung) |
+| $x_v$ | LP-Wert der Sendung $v$: $0$, $\tfrac12$ oder $1$ |
+| $k'$ | Restparameter nach der Kernbildung von Buss |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/knotenueberdeckung-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Problem.** Gegeben ein ungerichteter Graph $G = (V, E)$. Eine **Überdeckung** ist eine Menge $C \subseteq V$, die jede Kante berührt; $\tau(G)$ ist die kleinste Größe. Eine **unabhängige Menge** enthält keine Kante, $\alpha(G)$ ist die größte Größe. Das Komplement einer Überdeckung ist eine unabhängige Menge und umgekehrt:
