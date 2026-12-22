@@ -85,7 +85,7 @@ Das ist das dritte Stück der **Härte-und-Struktur-Reihe**: Das Problem ist sch
 with st.expander("💬 In einfachen Worten"):
     st.markdown(
         """
-Wie wenige Sendungen muss man auslagern, damit kein Konflikt mehr übrig bleibt? Zwei Sendungen stehen im Konflikt, wenn sie nicht zusammen verladen werden dürfen, und aus jedem Konflikt muss mindestens eine Sendung ausgelagert werden. Die Demo zeigt drei Wege. Erstens schnelle Faustregeln: Sie liefern eine brauchbare Lösung, aber nicht immer die kleinste, und eine davon hat eine Garantie, die andere nicht. Zweitens Regeln, die vorab entscheiden, was sich entscheiden lässt, sodass nur ein Rest zu klären bleibt. Drittens das Verzweigen: Es probiert systematisch, ob eine Lösung mit einer vorgegebenen Zahl von Auslagerungen existiert. Ein Vergleich zeigt, wann welcher Weg hilft.
+Wie wenige Sendungen muss man auslagern, damit kein Konflikt mehr übrig bleibt? Zwei Sendungen stehen im Konflikt, wenn sie nicht zusammen verladen werden dürfen, und aus jedem Konflikt muss mindestens eine Sendung ausgelagert werden. Die Demo zeigt drei Wege. Erstens schnelle Faustregeln: Sie liefern eine brauchbare Lösung, aber nicht immer die kleinste, und eine davon hat eine feste Garantie, die andere nicht. Zweitens Regeln, die vorab entscheiden, was sich entscheiden lässt, sodass nur ein Rest zu klären bleibt. Drittens das Verzweigen: Es probiert systematisch, ob eine Lösung mit einer vorgegebenen Zahl von Auslagerungen existiert. Ein Vergleich zeigt, wann welcher Weg hilft.
 
 [Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/knotenueberdeckung-erklaert.html)
         """
@@ -242,7 +242,7 @@ best_greedy = max(rows1, key=lambda r: r["greedy_max"])
 st.info(
     f"Das Matching-Verfahren liegt zwischen Faktor {_f(min(r['match'] for r in rows1), 2)} und {_f(max(r['match'] for r in rows1), 2)}"
     + (f"; **genau 2,0** bei „{'“, „'.join(at_two)}“" if at_two else "")
-    + f". Greedy nach Höchstgrad liegt in allen {len(rows1)} Strukturen höchstens beim Faktor {_f(best_greedy['greedy_max'], 2)} (also fast optimal, aber ohne Garantie, siehe Experiment 2). "
+    + f". Greedy nach Höchstgrad liegt in allen {len(rows1)} Strukturen höchstens beim Faktor {_f(best_greedy['greedy_max'], 2)} (also fast optimal, aber ohne feste Garantie, siehe Experiment 2). "
     f"Die LP-Rundung ist dort exakt, wo der LP ganzzahlig ist, und erreicht bei „{worst_lp['name']}“ den Faktor {_f(worst_lp['lp_max'], 2)}: Wenn überall ½ herauskommt, rundet sie jede Sendung auf."
 )
 with st.expander("Tabelle zu Experiment 1"):
@@ -268,7 +268,7 @@ last2 = rows2[-1]
 st.info(
     f"Der Faktor von Greedy beträgt bei a = {rows2[0]['a']} {_f(rows2[0]['greedy_factor'], 2)}, bei a = {last2['a']} schon **{_f(last2['greedy_factor'], 2)}** ({last2['greedy']} statt {last2['tau']}), und er wächst weiter. "
     f"Das Matching-Verfahren bleibt auf dieser Familie bei genau {_f(rows2[0]['matching_factor'], 2)}. "
-    + (f"Ab a = {worse['a']} liegt Greedy über der Garantie des Matching-Verfahrens, obwohl es in allen Strukturen von Experiment 1 näher am Optimum war: eine Heuristik ohne Garantie." if worse else "")
+    + (f"Ab a = {worse['a']} liegt Greedy über der Garantie des Matching-Verfahrens, obwohl es in allen Strukturen von Experiment 1 näher am Optimum war: eine Heuristik ohne feste Garantie." if worse else "")
 )
 
 st.markdown("---")
@@ -374,7 +374,7 @@ with st.expander("📐 Mathematische Formulierung"):
 | $\tau(G)$ | kleinste Zahl auszulagernder Sendungen |
 | $\alpha(G)$ | größte Zahl von Sendungen ohne Konflikt untereinander |
 | $k$ | erlaubte Zahl von Auslagerungen in der Entscheidungsfrage |
-| $|M|$ | Größe eines maximalen Matchings (Konflikte ohne gemeinsame Sendung) |
+| $\lvert M\rvert$ | Größe eines maximalen Matchings (Konflikte ohne gemeinsame Sendung) |
 | $x_v$ | LP-Wert der Sendung $v$: $0$, $\tfrac12$ oder $1$ |
 | $k'$ | Restparameter nach der Kernbildung von Buss |
 
