@@ -65,7 +65,7 @@ Vor dem Bau lag eine Vormessung vor (LP-Lösung per HiGHS, exakte Werte per HiGH
 - **Knoten statt Laufzeit.** Die Demo zählt Knoten des Suchbaums, keine Laufzeit; jeder Knoten kostet je nach Regel verschieden viel.
 - **Der Kern ist nicht kanonisch.** Der LP hat meist viele optimale Lösungen; die Sondierung findet eine, nicht die mit dem kleinsten Kern. Andere Löser (HiGHS-Ecke) liefern andere Kerne.
 - **Zufallsvergleich mit Greedy-Bezug.** In Experiment 4 wurde die exakte Lösung auf 20 000 Knoten begrenzt; beim Zufallsgraphen mit 8, 12 und 16 Verursachern (2, 3 und 3 von 3 Graphen) steht für τ die Greedy-Größe, k = Greedy − 1.
-- **Rekordalgorithmen und Branch-and-Reduce** (viele weitere Regeln, Lokalsuche) lösen Graphen mit Millionen Kanten; hier nur als Einordnung im Mathematik-Expander.
+- **Branch-and-Reduce** mit vielen weiteren Reduktionsregeln löst auch manche große dünne Netze mit Millionen Kanten exakt (Akiba und Iwata, siehe Literatur); hier nicht nachgebaut.
 - **Ungewichtet.** Mit Kosten je Sendung ändern sich Matching-Verfahren und Greedy.
 - **Paarkonflikte.** Regeln für Dreiergruppen sind eine Mengenüberdeckung im Hypergraphen.
 - **Kleine Graphen, synthetische Daten.** Hauptansicht bis n = 60, Strukturen bis n = 200; keine echten Sendungsdaten.
@@ -123,9 +123,11 @@ pytest tests/ -v
 
 ## Literatur
 
-- Nemhauser, G. L., & Trotter, L. E. (1975). *Vertex packings: structural properties and algorithms.* Mathematical Programming 8, 232–248.
-- Buss, J. F., & Goldsmith, J. (1993). *Nondeterminism within P.* SIAM Journal on Computing 22(3), 560–572.
+- Fernau, H. *Parameterisierte Algorithmen*, Vorlesung 2, Universität Trier, Sommersemester 2013 ([Folien](https://www.uni-trier.de/fileadmin/fb4/prof/INF/TIN/Folien/PA/ss_2013/VL2.pdf)): Satz von Nemhauser und Trotter mit Beweis über den Doppelgraphen. Die Originalarbeit (Mathematical Programming 8, 1975) ist nicht gelesen.
+- Buss, J. F., & Goldsmith, J. *Nondeterminism within P* ([Autorenfassung](https://www.cs.uky.edu/~goldsmit/papers/NondetWithinP.pdf); erschienen in SIAM Journal on Computing 22(3), 1993): die Regel für Knoten mit mehr als k Nachbarn, dort S. R. Buss zugeschrieben (persönliche Mitteilung).
+- Williamson, D. P., & Shmoys, D. B. (2011). *The Design of Approximation Algorithms.* Cambridge University Press, [freie Netzausgabe](https://www.designofapproxalgs.com/book.pdf): Theorem 1.12 (Greedy der Mengenüberdeckung), Aufgabe 1.5 (Halbganzzahligkeit).
 - Harris, D. G., & Narayanaswamy, N. S. (2024). *A faster algorithm for vertex cover parameterized by solution size.* STACS 2024, arXiv:2205.08022.
+- Akiba, T., & Iwata, Y. *Branch-and-reduce exponential/FPT algorithms in practice: a case study of vertex cover*, arXiv:1411.2680.
 
 Gebaut mit Streamlit, Plotly und pandas.
 

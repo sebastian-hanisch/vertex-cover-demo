@@ -285,7 +285,7 @@ st.info(
     (f"Auf den bipartiten Strukturen („{'“, „'.join(r['name'] for r in koenig)}“) bleibt kein Kern, und τ ist gleich der Matchinggröße ({'bestätigt' if all(r['koenig'] for r in koenig) else 'NICHT bestätigt'}): Nemhauser–Trotter löst sie vollständig. " if koenig else "")
     + (f"Dagegen ist der Kern bei „{'“, „'.join(r['name'] for r in all_half)}“ der ganze Graph: Dort gibt es keine Vorentscheidung durch den LP. " if all_half else "")
     + (f"Dazwischen liegen „{'“, „'.join(r['name'] for r in small_kernel)}“ mit einem Teilkern. " if small_kernel else "")
-    + "Der Anteil hängt an der Struktur (bipartit, Verursacher, Dichte), nicht an der Kantenzahl."
+    + "Der Anteil hängt an der Struktur (bipartit, Verursacher, Dichte)."
 )
 
 st.markdown("---")
@@ -353,8 +353,8 @@ st.markdown(
 | **Jede Sendung gleich viel wert** | Mit Kosten je Sendung (gewichtete Überdeckung) ändern sich Matching-Verfahren und Greedy; der LP bleibt halbganzzahlig. | – |
 | **Zwei Sendungen je Konflikt** | Regeln für Dreiergruppen („A, B und C nie alle drei“) sind eine Mengenüberdeckung im Hypergraphen: der Faktor 2 und der Kern gelten dort nicht. | – |
 | **Knoten statt Laufzeit** | Knoten des Suchbaums sind keine Laufzeit; jeder Knoten kostet je nach Regel verschieden viel. | – |
-| **Kleine Graphen** | Hauptansicht bis n = 60, Strukturen bis n = 200. Reale Löser nutzen Branch-and-Reduce mit vielen weiteren Regeln und Lokalsuche und lösen Graphen mit Millionen Kanten. | Reduktionen und Lokalsuche für große Graphen |
-| **Rekordalgorithmen** | Der schnellste bekannte Algorithmus in k ist deutlich besser als die Gradregel hier (nur als Einordnung im Mathematik-Expander). | – |
+| **Kleine Graphen** | Hauptansicht bis n = 60, Strukturen bis n = 200. Branch-and-Reduce mit vielen weiteren Reduktionsregeln löst auch manche große dünne Netze mit Millionen Kanten exakt (Akiba und Iwata, arXiv:1411.2680). | Reduktionen und Lokalsuche für große Graphen |
+| **Rekordalgorithmen** | Es gibt Verfahren mit deutlich besserer Schranke in k als die Gradregel hier (nur als Einordnung im Mathematik-Expander). | – |
 | **Synthetische Graphen** | Die Graphen sind erzeugt, keine echten Sendungsdaten. | – |
 """
 )
@@ -414,7 +414,7 @@ sonst ist die Antwort Nein. **Grad-1-Regel:** Hat $v$ genau einen Nachbarn $u$, 
 
 $$T(k) \le T(k-1) + T(k-d), \qquad d \ge 3$$
 
-Bei Maximalgrad $\le 2$ besteht der Rest aus Pfaden und Kreisen: ein Pfad mit $m$ Knoten braucht $\lfloor m/2 \rfloor$, ein Kreis $\lceil m/2 \rceil$ Sendungen. Der schnellste bekannte Algorithmus in $k$ braucht $O^*(1{,}25284^k)$ (Harris und Narayanaswamy 2024); unter der Exponentialzeit-Hypothese gibt es keinen $O^*(2^{o(k)})$-Algorithmus.
+Bei Maximalgrad $\le 2$ besteht der Rest aus Pfaden und Kreisen: ein Pfad mit $m$ Knoten braucht $\lfloor m/2 \rfloor$, ein Kreis $\lceil m/2 \rceil$ Sendungen. Harris und Narayanaswamy (2024) geben ein Verfahren mit Laufzeit $O^*(1{,}25284^k)$ an; unter der Exponentialzeit-Hypothese gibt es keinen $O^*(2^{o(k)})$-Algorithmus.
 
 **Annahmen.**
 
@@ -425,9 +425,11 @@ Bei Maximalgrad $\le 2$ besteht der Rest aus Pfaden und Kreisen: ein Pfad mit $m
 | Knoten statt Laufzeit | Aufwand als Zahl der Suchbaumknoten | – |
 
 **Literatur.**
-- Nemhauser, G. L., & Trotter, L. E. (1975). *Vertex packings: structural properties and algorithms.* Mathematical Programming 8, 232–248.
-- Buss, J. F., & Goldsmith, J. (1993). *Nondeterminism within P.* SIAM Journal on Computing 22(3), 560–572.
+- Fernau, H. *Parameterisierte Algorithmen*, Vorlesung 2, Universität Trier, Sommersemester 2013 ([Folien](https://www.uni-trier.de/fileadmin/fb4/prof/INF/TIN/Folien/PA/ss_2013/VL2.pdf)): Satz von Nemhauser und Trotter mit Beweis über den Doppelgraphen. Die Originalarbeit (Mathematical Programming 8, 1975) ist nicht gelesen.
+- Buss, J. F., & Goldsmith, J. *Nondeterminism within P* ([Autorenfassung](https://www.cs.uky.edu/~goldsmit/papers/NondetWithinP.pdf); erschienen in SIAM Journal on Computing 22(3), 1993): die Regel für Knoten mit mehr als k Nachbarn, dort S. R. Buss zugeschrieben (persönliche Mitteilung).
+- Williamson, D. P., & Shmoys, D. B. (2011). *The Design of Approximation Algorithms.* Cambridge University Press, [freie Netzausgabe](https://www.designofapproxalgs.com/book.pdf): Theorem 1.12 (Greedy der Mengenüberdeckung), Aufgabe 1.5 (Halbganzzahligkeit).
 - Harris, D. G., & Narayanaswamy, N. S. (2024). *A faster algorithm for vertex cover parameterized by solution size.* STACS 2024, arXiv:2205.08022.
+- Akiba, T., & Iwata, Y. *Branch-and-reduce exponential/FPT algorithms in practice: a case study of vertex cover*, arXiv:1411.2680.
         """
     )
 
